@@ -1,0 +1,15 @@
+$f = "$HOME\Desktop\EstudanteProMZ\index.html"
+$h = Get-Clipboard -Raw
+$h = $h.Replace("</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="apple-touch-icon" href="/icon-512.png" />", "</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="apple-touch-icon" href="/icon-512.png" />`r`n  <link rel=`"manifest`" href=`"/manifest.json`" />`r`n  <meta name=`"theme-color`" content=`"#2563eb`" />`r`n  <link rel=`"apple-touch-icon`" href=`"/icon-512.png`" />")
+$h = $h.Replace("  <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }</script>
+</body>", "  <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }</script>`r`n  <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }</script>
+</body>")
+[IO.File]::WriteAllText($f, $h, (New-Object System.Text.UTF8Encoding($false)))
+Write-Host "✅ Tamanho gravado: $((Get-Item $f).Length) bytes" -ForegroundColor Green
+explorer "$HOME\Desktop\EstudanteProMZ"
